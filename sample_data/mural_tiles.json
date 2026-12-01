@@ -1,0 +1,46 @@
+{
+  "edition": 4,
+  "edits": [
+    {
+      "id": "A",
+      "rev": 2,
+      "x": 0,
+      "y": 0,
+      "edge": "reed",
+      "deleted": false
+    },
+    {
+      "id": "B",
+      "rev": 1,
+      "x": 1,
+      "y": 0,
+      "edge": "reed",
+      "deleted": false
+    },
+    {
+      "id": "B",
+      "rev": 5,
+      "x": 1,
+      "y": 0,
+      "edge": "",
+      "deleted": true
+    },
+    {
+      "id": "C",
+      "rev": 1,
+      "x": 0,
+      "y": 1,
+      "edge": "limestone",
+      "deleted": false
+    }
+  ],
+  "width": 2,
+  "height": 2,
+  "required": [
+    {
+      "left": "A",
+      "right": "B"
+    }
+  ],
+  "previous": "gallery-3"
+}

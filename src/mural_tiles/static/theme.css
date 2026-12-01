@@ -1,0 +1,28 @@
+:root{--background:#15232b;--panel:#1a3037;--ink:#d7f4ee;--muted:#95b6b4;--line:#35544e;--accent:#51d7be;--live:#c1f5a0;--signal:#f0b57c;--board:#102127;--tower:1180px;--mono:Consolas,"SFMono-Regular",monospace;--sp:18px;--gap:24px;--stroke:1px;--button:#12342d}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#1b3038 0%,var(--background) 48%);color:var(--ink);font:14px/1.65 var(--mono);font-variant-numeric:tabular-nums}
+.wrap{width:min(94vw,var(--tower));margin:26px auto 0}
+header{display:flex;align-items:end;justify-content:space-between;border-bottom:var(--stroke) solid var(--line);padding:9px 0 21px}
+.department{margin:0;color:var(--live);letter-spacing:.12em;font-size:.82rem}
+h1{font-size:clamp(1.65rem,5vw,3rem);line-height:1.12;margin:.4em 0 0;font-weight:680}
+nav a,.controls a{color:var(--accent);text-underline-offset:4px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:13px 0;border-bottom:1px dashed var(--line)}
+.controls label{color:var(--muted);margin-right:6px}
+select,button{font:inherit;color:var(--ink);background:var(--board);border:1px solid var(--line);padding:6px 12px}
+#run{background:var(--accent);color:var(--button);font-weight:bold;cursor:pointer}
+#decision{color:var(--live);font-size:1.3rem;letter-spacing:.09em}
+#decision[data-code="retain-gallery"]{color:var(--signal)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);padding:1px;margin-bottom:24px}
+.kpis article{background:var(--board);padding:10px var(--sp);min-width:0}
+.kpis strong{display:block;font-size:clamp(1rem,3vw,1.7rem);overflow-wrap:anywhere}
+.kpis span,#context{color:var(--muted)}
+.ops{display:grid;grid-template-columns:minmax(235px,.7fr) minmax(0,2fr);gap:var(--gap)}
+.ops .panel{padding:var(--sp);background:var(--panel);border:1px solid var(--line);min-width:0}
+.ops section{border-top:3px solid var(--accent)}
+h2{font-size:1rem;margin:0 0 1em}
+.ops ol{margin:0;padding:0;list-style:none}
+.ops li{border-bottom:1px solid var(--line);padding:.62em 0;overflow-wrap:anywhere}
+.ops li::before{content:'●';color:var(--accent);margin-right:.8em}
+footer{margin-top:24px;border-top:1px solid var(--line);color:var(--muted);padding:8px 0;overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:640px){.ops{grid-template-columns:1fr}.kpis article{padding:8px}.wrap{margin-top:12px}.controls{gap:7px}header{align-items:start;gap:10px}}

@@ -47,3 +47,13 @@
 输入字段 `indexed_tiles`、`seams`、`geometry_rejects`、`tile_conflicts`、`edition`、`previous`。
   
 对账字段 `decision`、`handoff.active_edition`、`handoff.seams.0.status`。
+
+## 片库检索
+
+`mural_release` 裁决切换图册时，发布台把图册清单写入当前片库索引，工作台按框选区域逐批检索已发布图块。
+
+- `POST /api/library/publish`：运行业务单据；裁决切换图册时替换片库，内容有变化才推进索引版次。
+- `POST /api/library/query`：输入 `frame`（框选区域）、`batch`（每批数量）与可选 `cursor`，按象限地址序返回一批图块。
+- `GET /api/library`：当前片库版次、图幅与图块数。
+
+片库未变时，相同输入重试取下一批，结果保持一致；翻完时框内图块各出现一次。修复编辑挪动图块并发布后，新检索只在新位置命中。索引更新后，旧版次签发的翻页入口失效（`CURSOR_EXPIRED`，410），被遮盖撤下的图块不再可读；输入与翻页入口不一致返回 `CURSOR_MISMATCH`，入口损坏返回 `CURSOR_INVALID`。

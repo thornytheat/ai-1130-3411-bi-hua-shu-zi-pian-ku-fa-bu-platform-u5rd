@@ -7,9 +7,13 @@ from pydantic import BaseModel, JsonValue
 from .comparison import compare
 from .documents import DocumentError, read_scenario
 from .receipt import verify
+from .tile_library import service as tile_library
+from .tile_library.contracts import LibraryError
 from .workflow import STAGES, WorkflowError, probe, run
 
 app = FastAPI(title="壁画数字片库发布台", version="1.0.0")
+
+library = tile_library.create()
 
 
 class Amendment(BaseModel):
@@ -21,6 +25,14 @@ class Amendment(BaseModel):
 async def report_error(_, error):
     return JSONResponse(
         status_code=404 if error.code == "UNKNOWN_STAGE" else 422,
+        content={"detail": error.payload},
+    )
+
+
+@app.exception_handler(LibraryError)
+async def report_library_error(_, error):
+    return JSONResponse(
+        status_code=410 if error.code == "CURSOR_EXPIRED" else 422,
         content={"detail": error.payload},
     )
 
@@ -59,6 +71,39 @@ def check_receipt(document: dict[str, dict[str, JsonValue]]):
         return verify(document.get("receipt", {}), document.get("source"))
     except (KeyError, ValueError, TypeError) as error:
         raise HTTPException(422, "决策单格式错误") from error
+
+
+@app.get("/api/library")
+def library_status():
+    return library.status()
+
+
+@app.post("/api/library/publish")
+def publish_library(document: dict[str, JsonValue]):
+    receipt = run(document, summary=True)
+    result = receipt["result"]
+    released = receipt["completed"] and result["decision"] == "switch-gallery"
+    updated = released and library.publish(
+        result["handoff"]["tile_manifest"],
+        width=document["width"],
+        height=document["height"],
+    )
+    status = library.status()
+    return {
+        "decision": result["decision"],
+        "reason": result["reason"],
+        "active_edition": result["handoff"]["active_edition"],
+        "released": released,
+        "index_updated": updated,
+        "generation": status["generation"],
+        "library_tiles": status["tiles"],
+        "receipt_sha256": receipt["receipt_sha256"],
+    }
+
+
+@app.post("/api/library/query")
+def query_library(document: dict[str, JsonValue]):
+    return library.query(document)
 
 
 def read_stage(name):

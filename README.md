@@ -23,4 +23,6 @@ CLI 的 `--input` 支持 JSON 文件与标准输入 `-`。`--stop-at` 可以在�
 
 运行 `compare <原单据路径> <修订单据路径>` 可以得到变更阶段和业务交接动作。HTTP 可将两份单据作为 `original` 和 `amendment` 提交给 `/api/compare`。
 
+`POST /api/library/publish` 把裁决切换图册的单据发布到片库索引；`POST /api/library/query` 以 `frame` + `batch` 框选逐批检索已发布图块，凭 `cursor` 续翻，索引更新后旧翻页入口失效（410）。工作台首页可直接框选体验，`GET /api/library` 查看片库版次。
+
 [业务规格](docs/SPEC.md)
